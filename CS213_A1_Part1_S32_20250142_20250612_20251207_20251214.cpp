@@ -1,0 +1,204 @@
+#include "Image_Class.h"
+#include <iostream>
+#include <string>
+// Team Name
+using namespace std;
+
+void loadImage();
+void SaveImage();
+void FiltersMenu();
+void Grayscale();
+void FlipImage();
+void BlackWhite();
+void Rotate();
+void Invert();
+void DarkenLighten();
+void AddingFrame();
+void Resizing();
+
+bool isImageLoaded = false;
+string filename;
+Image image;
+
+int main()
+{
+    cout << "==============================================================\n"
+         << "This Image Processing System was developed by:\n"
+         << "  - Gasser Ahmed,         ID: 20250142, Filters: 1, 5, 9, 13\n"
+         << "  - Mahmoud Abd El-Naser, ID: 20250612, Filters: 2, 6, 10, 14\n"
+         << "  - Shrouk Ibrahim,       ID: 20251207, Filters: 3, 7, 11, 15\n"
+         << "  - Doha Ashraf,         ID: 20251214, Filters: 4, 8, 12, 16\n"
+         << "==============================================================\n";
+
+    int ChoiceNum;
+    do
+    {
+        cout << "1.Load Image\n"
+             << "2.Choose filter\n"
+             << "3.Save Image\n"
+             << "4.Exit\n"
+             << "Enter choice number: ";
+        cin >> ChoiceNum;
+
+        switch (ChoiceNum)
+        {
+        case 1:
+            loadImage();
+            break;
+
+        case 2:
+            FiltersMenu();
+            break;
+
+        case 3:
+            SaveImage();
+            break;
+
+        case 4:
+            cout << "\nThank you for using our app. Goodbye!\n";
+            break;
+
+        default:
+            cout << "Invalid choice. Please select an option between 1 and 4.\n";
+            break;
+        }
+
+    } while (ChoiceNum != 4);
+
+return 0;
+}
+
+
+void loadImage()
+{
+    cout << "Enter image name with its extension (.jpg, .bmp, .png, .tga): ";
+    cin >> filename;
+    try
+    {
+        image.loadNewImage(filename);
+        isImageLoaded = true;
+        cout << "\nImage loaded succeflly!\nDimension: " << image.width << "x" << image.height << "\n\n";
+    }
+    catch(...)
+    {
+        cout << "\nFalid to load image. Check if the file exits.\n";
+        isImageLoaded = false;
+    }
+}
+
+void SaveImage()
+{
+    if (!isImageLoaded)
+    {
+        cout << "\nNo image loaded to save. Please load an image first!\n\n";
+        return;
+    }
+
+    cout << "Please enter the file name to save the new image (specify extension: .jpg, .bmp, .png, .tga): ";
+    cin >> filename;
+
+    if (image.saveImage(filename))
+    {
+        cout << "\nImage saved successfully as: " << filename << "\n\n";
+    }
+    else
+    {
+        cout << "\nError: Failed to save image!\n\n";
+    }
+}
+
+void FiltersMenu()
+{
+    if (!isImageLoaded)
+    {
+        cout << "\nPlease load an image first!\n\n";
+        return;
+    }
+
+    int FilterChoice;
+    cout << "\n    ----Select a filter----    \n"
+         << "1. Grayscale Filter \n"
+         << "2. Black and White Filter\n"
+         << "3. Invert Filter \n"
+         << "4. Adding a Frame Filter\n"
+         << "5. Flip Filter\n"
+         << "6. Rotate Filter\n"
+         << "7. Brightness Filter\n"
+         << "8. Resizing Filter\n"
+         << "9. Back to Main Menu\n"
+         << "Please select a filter between 1 and 9: ";
+    cin>>FilterChoice;
+    switch (FilterChoice)
+    {
+    case 1:
+        Grayscale();
+        break;
+    case 2:
+        BlackWhite();    
+        break;
+    case 3:
+        Invert();
+        break;
+    case 4:
+        AddingFrame();
+        break;
+    case 5:
+        FlipImage();
+        break;
+    case 6:
+        Rotate();
+        break;
+    case 7:
+        DarkenLighten();
+        break;
+    case 8:
+        Resizing();
+        break;
+    case 9:
+        cout<<"\nReturning to Main Menu...\n\n";
+        break;
+    default :
+        cout<<"\nInvalid filter choice!\n";
+        break;
+    }
+}
+
+void Grayscale()
+{
+    cout << "\nFilter is currently unavailable.\n\n";
+}
+
+void FlipImage()
+{
+    cout << "\nFilter is currently unavailable.\n\n";
+}
+
+void BlackWhite()
+{
+    cout << "\nFilter is currently unavailable.\n\n";
+}
+
+void Rotate()
+{
+    cout << "\nFilter is currently unavailable.\n\n";
+}
+
+void Invert()
+{
+    cout << "\nFilter is currently unavailable.\n\n";
+}
+
+void DarkenLighten()
+{
+    cout << "\nFilter is currently unavailable.\n\n";
+}
+
+void AddingFrame()
+{
+    cout << "\nFilter is currently unavailable.\n\n";
+}
+
+void Resizing()
+{
+    cout << "\nFilter is currently unavailable.\n\n";
+}
