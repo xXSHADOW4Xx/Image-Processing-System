@@ -236,7 +236,32 @@ void FlipImage()
 
 void BlackWhite()
 {
-    cout << "\nFilter is currently unavailable.\n\n";
+     for (int i = 0; i < image.width; ++i) {
+        for (int j = 0; j < image.height; ++j) {
+            unsigned int ave = 0;
+
+            for (int c = 0; c < 3; ++c) {
+                ave += image(i, j, c);
+            }
+
+            ave = ave / 3;
+
+            
+            for (int c = 0; c < 3; ++c) {
+                image(i, j, c) = ave;
+                
+            }
+            for (int c = 0; c < 3; ++c) {
+                image(i, j, c) = image(i, j, c);
+                if(image(i,j,c)>128){
+                    image(i,j,c) = 255;
+         }
+                else{
+                    image(i,j,c) = 0;
+                }
+            }
+        }
+    }
 }
 
 void Rotate()
