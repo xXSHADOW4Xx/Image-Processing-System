@@ -48,6 +48,7 @@ int main()
 
         case 2:
             FiltersMenu();
+            cout << "\nFilter applied successfully\n\n";
             break;
 
         case 3:
@@ -185,7 +186,52 @@ void Grayscale()
 
 void FlipImage()
 {
-    cout << "\nFilter is currently unavailable.\n\n";
+    char c;
+    while (true)
+    {
+        cout << "Please enter 'V' for vertical or 'H' for horizontal: \n";
+        cin >> c;
+        if (c == 'V' || c == 'v')
+        {
+            for (int w = 0; w < image.width ;++w)
+            {
+                for (int h = 0; h < (image.height)/2 ;++h)
+                {
+                    for(int p = 0; p < 3 ;++p)
+                    {
+                        int holder;
+                        holder = image(w,h,p);
+                        image(w,h,p) = image(w,image.height-h-1,p);
+                        image(w,image.height-h-1,p) = holder;
+                    }
+                }
+            }
+
+        return;
+        }
+        else if (c == 'H' || c == 'h')
+        {
+            for (int w = 0; w < (image.width)/2 ;++w)
+            {
+                for (int h = 0; h < image.height ;++h)
+                {
+                    for(int p = 0; p < 3 ;++p)
+                    {
+                        int holder;
+                        holder = image(w,h,p);
+                        image(w,h,p) = image(image.width-w-1,h,p);
+                        image(image.width-w-1,h,p) = holder;
+                    }
+                }
+            }
+
+        return;
+        }
+        else
+        {
+            cout << "Invalid choice\n";
+        }
+    }
 }
 
 void BlackWhite()
