@@ -266,7 +266,61 @@ void BlackWhite()
 
 void Rotate()
 {
-    cout << "\nFilter is currently unavailable.\n\n";
+    Image image2;
+    cout <<"Enter the degree of rotation (90, 180, 270): ";
+    int degree;
+    cin >> degree;
+    if ( degree == 180) {
+        
+        int newheight = image.height;
+        int newwidth = image.width;
+        image2=Image (newwidth, newheight);
+        for (int i = 0; i < image2.width; ++i) {
+            for (int j = 0; j < image2.height; ++j) {
+                for (int c = 0; c < image2.channels; ++c) {
+                    image2(i, j, c) = image(image.width-1-i, image.height-1-j, c);
+
+                }   
+
+          
+            }
+        }
+        image = image2;
+        return;
+   
+    }
+    else if (degree == 90) {
+        int newheight = image.width;
+        int newwidth = image.height;
+        image2=Image (newwidth, newheight);
+        for (int i = 0; i < image2.width; ++i) {
+            for (int j = 0; j < image2.height; ++j) {
+                for (int c = 0; c < image2.channels; ++c) {
+                    image2(i, j, c) = image(j, image.height-1-i, c);
+                }
+            }
+        }
+        image = image2;
+        return;
+    }
+     else if (degree == 270) {
+        int newheight = image.width;
+        int newwidth = image.height;
+        image2=Image (newwidth, newheight);
+        for (int i = 0; i < image2.width; ++i) {
+            for (int j = 0; j < image2.height; ++j) {
+                for (int c = 0; c < image2.channels; ++c) {
+                    image2(i, j, c) = image(image.width-1-j,i, c);
+                }
+            }
+        }
+        image = image2;
+        return;
+    }
+    else {
+        cout << "Invalid degree of rotation. Please enter 90, 180, or 270." << endl;
+    
+    }
 }
 
 void Invert()
