@@ -165,7 +165,22 @@ void FiltersMenu()
 
 void Grayscale()
 {
-    cout << "\nFilter is currently unavailable.\n\n";
+    for (int w = 0; w < image.width ;++w)
+    {
+        for (int h = 0; h < image.height ;++h)
+        {
+            int avg = 0;
+            for (int p = 0; p < 3 ;++p)
+            {
+                avg += image(w,h,p);
+            }
+            avg /= 3;
+            for (int p = 0; p < 3 ;++p)
+            {
+                image.setPixel(w,h,p,avg);
+            }
+        }
+    }
 }
 
 void FlipImage()
