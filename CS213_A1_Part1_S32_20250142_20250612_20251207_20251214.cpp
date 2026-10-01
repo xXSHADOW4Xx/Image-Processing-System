@@ -1,7 +1,7 @@
 #include "Image_Class.h"
 #include <iostream>
 #include <string>
-// team name--> "NetRunners" 
+// NetRunners
 using namespace std;
 
 void loadImage();
@@ -18,6 +18,7 @@ void Resizing();
 
 bool hasFilterBeenApplied = false;
 bool isImageLoaded = false;
+bool isImageSaved = false;
 string filename;
 Image image;
 Image originalImage;
@@ -30,7 +31,8 @@ int main()
          << "  - Mahmoud Abd El-Naser, ID: 20250612, Filters: 2, 6, 10, 14\n"
          << "  - Shrouk Ibrahim,       ID: 20251207, Filters: 3, 7, 11, 15\n"
          << "  - Doha Ashraf,         ID: 20251214, Filters: 4, 8, 12, 16\n"
-         << "==============================================================\n";
+         << "==============================================================\n"
+         << endl;
 
     int ChoiceNum;
     do
@@ -39,7 +41,8 @@ int main()
              << "2.Choose filter\n"
              << "3.Save Image\n"
              << "4.Exit\n"
-             << "Enter choice number: "<<flush;
+             << "Enter choice number: " << flush;
+
         cin >> ChoiceNum;
 
         switch (ChoiceNum)
@@ -50,7 +53,6 @@ int main()
 
         case 2:
             FiltersMenu();
-            cout << "\nFilter applied successfully\n\n";
             break;
 
         case 3:
@@ -58,6 +60,15 @@ int main()
             break;
 
         case 4:
+            if (!isImageSaved && isImageLoaded)
+            {
+                cout << "You haven't saved the image. Do you want to save it before exiting? (y/n): ";
+                char ans; cin >> ans;
+                if (ans == 'y' || ans == 'Y')
+                {
+                    SaveImage();
+                }
+            }
             cout << "\nThank you for using our app. Goodbye!\n";
             break;
 
@@ -105,6 +116,7 @@ void SaveImage()
     if (image.saveImage(filename))
     {
         cout << "\nImage saved successfully as: " << filename << "\n\n";
+        isImageSaved = true;
     }
     else
     {
@@ -155,7 +167,7 @@ void FiltersMenu()
          << "8. Resizing Filter\n"
          << "9. Back to Main Menu\n"
          << "Please select a filter between 1 and 9: ";
-    cin>>FilterChoice;
+    cin >> FilterChoice;
     switch (FilterChoice)
     {
     case 1:
@@ -189,7 +201,9 @@ void FiltersMenu()
         cout<<"\nInvalid filter choice!\n";
         return;
     }
+    cout << "\nFilter applied successfully\n\n";
     hasFilterBeenApplied = true;
+    isImageSaved = false;
     
 }
 
@@ -488,7 +502,7 @@ void Resizing()
 {
 
     int newwidth;
-    cout<<"Enter the new width: \n"; 
+    cout<<"Enter the new width: "; 
     cin>>newwidth;
 
     cout<<"Enter the new height: "; 
