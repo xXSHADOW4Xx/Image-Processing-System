@@ -325,7 +325,17 @@ void Rotate()
 
 void Invert()
 {
-    cout << "\nFilter is currently unavailable.\n\n";
+    for (int i = 0; i < img.width; ++i)
+    {
+        for (int j = 0; j < img.height; ++j)
+        {
+            for (int k = 0; k < 3; ++k)
+            {
+                img(i, j, k) = 255 - img(i, j, k);
+            }
+        }
+    }
+    cout << "\n invert filter applied!\n ";
 }
 
 void DarkenLighten()
