@@ -340,7 +340,42 @@ void Invert()
 
 void DarkenLighten()
 {
-    cout << "\nFilter is currently unavailable.\n\n";
+    int choice;
+    cout << "\n -------Brightness Adjusment -------\n";
+    cout << "1. Lighten Image (by 50%)\n";
+    cout << "2. Darken Image (by 50%)\n";
+    cout << "Enter choice (1-2): ";
+    cin >> choice;
+    if (choice != 1 && choice != 2)
+    {
+        cout << "\n Invalid choice!\n";
+        return;
+    }
+    for (int i = 0; i < image.width; i++)
+    {
+        for (int j = 0; j < image.height; j++)
+        {
+            for (int k = 0; k < 3; k++)
+            {
+                if (choice == 1)
+                {
+                    image(i, j, k) = min(255, (int)(image(i, j, k) * 1.5));
+                }
+                else if (choice == 2)
+                {
+                    image(i, j, k) = max(0, (int)(image(i, j, k) * 0.5));
+                }
+            }
+        }
+    }
+    if (choice == 1)
+    {
+        cout << "\nImage lightened by 50%!\n";
+    }
+    else
+    {
+        cout << "\nImage darkened by 50%!\n";
+    }
 }
 
 void AddingFrame()
