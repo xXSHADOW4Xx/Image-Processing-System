@@ -381,13 +381,9 @@ void DarkenLighten()
 void AddingFrame()
 {
     
-    string filename,type ;
-    cin>> filename;
+    string type ;
     cin>>type;
 
-    Image img (filename);
-    
-   
     int borderwidth =20;
     int borderheight =20;
     
@@ -412,37 +408,37 @@ void AddingFrame()
     }
               
   
-    for (int i=0;i<img.width;i++){
-        for (int j=0;j<img.height;j++){
-            if (i<borderwidth || i>=img.width-borderwidth || j<borderheight ||j>=img.height-borderheight){
+    for (int i=0;i<image.width;i++){
+        for (int j=0;j<image.height;j++){
+            if (i<borderwidth || i>=image.width-borderwidth || j<borderheight ||j>=image.height-borderheight){
                 if (typ){
-                   img.setPixel( i,j,0 ,rvalue);
-                   img.setPixel(i,j,1,gvalue);
-                   img.setPixel(i,j,2,bvalue);
+                   image.setPixel( i,j,0 ,rvalue);
+                   image.setPixel(i,j,1,gvalue);
+                   image.setPixel(i,j,2,bvalue);
                 }
                 else {
                     if (determin){
                       if((i+j)%10 <5){
-                        img.setPixel(i,j,0 ,rvalue);
-                        img.setPixel(i,j,1,gvalue);
-                        img.setPixel(i ,j,2,bvalue);
+                        image.setPixel(i,j,0 ,rvalue);
+                        image.setPixel(i,j,1,gvalue);
+                        image.setPixel(i ,j,2,bvalue);
                       }
                       else {
-                        img.setPixel(i,j,0,r2value);
-                        img.setPixel(i,j,1,g2value);
-                        img.setPixel(i,j,2,b2value);
+                        image.setPixel(i,j,0,r2value);
+                        image.setPixel(i,j,1,g2value);
+                        image.setPixel(i,j,2,b2value);
                       }
                     }
                     else {
                       if((i+j)%10 <5){
-                         img.setPixel(i,j,0 ,rvalue);
-                         img.setPixel(i,j,1,gvalue);
-                         img.setPixel(i ,j,2,bvalue);
+                         image.setPixel(i,j,0 ,rvalue);
+                         image.setPixel(i,j,1,gvalue);
+                         image.setPixel(i ,j,2,bvalue);
                       }
                       else {
-                         img.setPixel(i,j,0,255);
-                         img.setPixel(i,j,1,255);
-                         img.setPixel(i,j,2,255);
+                         image.setPixel(i,j,0,255);
+                         image.setPixel(i,j,1,255);
+                         image.setPixel(i,j,2,255);
                       }
                     }
                 } 
@@ -456,30 +452,6 @@ void AddingFrame()
 
 void Resizing()
 {
-    string filename;cin>>filename;
-    Image img (filename);
 
-    int newwidth;
-    cout<<"Enter the new width: \n"; 
-    cin>>newwidth;
-
-    cout<<"Enter the new height: "; 
-    int newheight;cin>>newheight;
-
-    int orgwidth=img.width;
-    int orgheight=img.height;
-    
-    Image newimg (newwidth,newheight);
-    double ratiowid=double(orgwidth)/newwidth;
-    double ratioheig=double(orgheight)/newheight;
-    for(int i=0;i<newwidth;i++){
-        for(int j=0;j<newheight;j++){
-            int orgI=i*ratiowid;
-            int orgJ=j*ratioheig;
-            for(int k=0;k<3;k++){
-                newimg(i,j,k)=img(orgI,orgJ,k);
-                // newimg.setPixel(i,j,k,mario.getPixel(orgI,orgJ,k));
-            }
-        }
-    }
+    cout << "\nFilter is currently unavailable.\n\n";
 }
