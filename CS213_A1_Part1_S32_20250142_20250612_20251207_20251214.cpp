@@ -325,13 +325,13 @@ void Rotate()
 
 void Invert()
 {
-    for (int i = 0; i < img.width; ++i)
+    for (int i = 0; i < image.width; ++i)
     {
-        for (int j = 0; j < img.height; ++j)
+        for (int j = 0; j < image.height; ++j)
         {
             for (int k = 0; k < 3; ++k)
             {
-                img(i, j, k) = 255 - img(i, j, k);
+                image(i, j, k) = 255 - image(i, j, k);
             }
         }
     }
