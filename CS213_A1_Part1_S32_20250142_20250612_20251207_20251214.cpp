@@ -358,7 +358,7 @@ void AddingFrame()
       cout<<"Do You Want to determine the other color\n";
       
       char t;cin>>t;
-      if (t=='y'){
+      if (t=='y' || t=='Y'){
         determin=true;
         cin>>r2value;
         cin>>g2value;
