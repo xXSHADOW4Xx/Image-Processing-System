@@ -16,9 +16,11 @@ void DarkenLighten();
 void AddingFrame();
 void Resizing();
 
+bool hasFilterBeenApplied = false;
 bool isImageLoaded = false;
 string filename;
 Image image;
+Image originalImage;
 
 int main()
 {
@@ -37,7 +39,7 @@ int main()
              << "2.Choose filter\n"
              << "3.Save Image\n"
              << "4.Exit\n"
-             << "Enter choice number: ";
+             << "Enter choice number: "<<flush;
         cin >> ChoiceNum;
 
         switch (ChoiceNum)
@@ -77,7 +79,9 @@ void loadImage()
     try
     {
         image.loadNewImage(filename);
+        originalImage=image;
         isImageLoaded = true;
+        hasFilterBeenApplied = false;
         cout << "\nImage loaded succeflly!\nDimension: " << image.width << "x" << image.height << "\n\n";
     }
     catch(...)
@@ -94,7 +98,7 @@ void SaveImage()
         cout << "\nNo image loaded to save. Please load an image first!\n\n";
         return;
     }
-
+    
     cout << "Please enter the file name to save the new image (specify extension: .jpg, .bmp, .png, .tga): ";
     cin >> filename;
 
@@ -115,7 +119,30 @@ void FiltersMenu()
         cout << "\nPlease load an image first!\n\n";
         return;
     }
+    if (hasFilterBeenApplied)
+    {
+        int choice;
+        cout << "\nYou have already applied a filter to this image.\n"
+             << "Do you want to apply the new filter on:\n"
+             << "1. Original Image\n"
+             << "2. Currently Edited Image\n"
+             << "Enter choice (1 or 2): ";
+        cin >> choice;
 
+        if (choice == 1)
+        {
+            image = originalImage; 
+            cout << ">> Reset to Original Image.\n";
+        }
+        else if (choice == 2)
+        {
+            cout << ">> Continuing with current edited image.\n";
+        }
+        else
+        {
+            cout << "Invalid choice! Continuing with current image by default.\n";
+        }
+    }
     int FilterChoice;
     cout << "\n    ----Select a filter----    \n"
          << "1. Grayscale Filter \n"
@@ -157,12 +184,15 @@ void FiltersMenu()
         break;
     case 9:
         cout<<"\nReturning to Main Menu...\n\n";
-        break;
+        return;
     default :
         cout<<"\nInvalid filter choice!\n";
-        break;
+        return;
     }
+    hasFilterBeenApplied = true;
+    
 }
+
 
 void Grayscale()
 {
@@ -478,9 +508,11 @@ void Resizing()
             for(int k=0;k<3;k++){
                 newimg(i,j,k)=image(orgI,orgJ,k);
                 // newimage.setPixel(i,j,k,mario.getPixel(orgI,orgJ,k));
+
             }
         }
 
     }
+
     image=newimg;
 }
