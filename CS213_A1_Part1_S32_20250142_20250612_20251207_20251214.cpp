@@ -365,7 +365,6 @@ void Invert()
             }
         }
     }
-    cout << "\n invert filter applied!\n ";
 }
 
 void DarkenLighten()
