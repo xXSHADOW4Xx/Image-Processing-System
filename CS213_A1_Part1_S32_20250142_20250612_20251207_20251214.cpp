@@ -1,7 +1,7 @@
 #include "Image_Class.h"
 #include <iostream>
 #include <string>
-// Team Name
+// team name--> "NetRunners" 
 using namespace std;
 
 void loadImage();
