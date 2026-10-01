@@ -19,6 +19,7 @@ void Resizing();
 bool isImageLoaded = false;
 string filename;
 Image image;
+Image originalImage;
 
 int main()
 {
@@ -37,7 +38,7 @@ int main()
              << "2.Choose filter\n"
              << "3.Save Image\n"
              << "4.Exit\n"
-             << "Enter choice number: ";
+             << "Enter choice number: "<<flush;
         cin >> ChoiceNum;
 
         switch (ChoiceNum)
@@ -77,6 +78,7 @@ void loadImage()
     try
     {
         image.loadNewImage(filename);
+        originalImage=image;
         isImageLoaded = true;
         cout << "\nImage loaded succeflly!\nDimension: " << image.width << "x" << image.height << "\n\n";
     }
@@ -94,7 +96,7 @@ void SaveImage()
         cout << "\nNo image loaded to save. Please load an image first!\n\n";
         return;
     }
-
+    
     cout << "Please enter the file name to save the new image (specify extension: .jpg, .bmp, .png, .tga): ";
     cin >> filename;
 
@@ -115,7 +117,7 @@ void FiltersMenu()
         cout << "\nPlease load an image first!\n\n";
         return;
     }
-
+    image = originalImage;
     int FilterChoice;
     cout << "\n    ----Select a filter----    \n"
          << "1. Grayscale Filter \n"
@@ -157,10 +159,10 @@ void FiltersMenu()
         break;
     case 9:
         cout<<"\nReturning to Main Menu...\n\n";
-        break;
+        return;
     default :
         cout<<"\nInvalid filter choice!\n";
-        break;
+        return;
     }
 }
 
@@ -460,8 +462,8 @@ void Resizing()
     cout<<"Enter the new height: "; 
     int newheight;cin>>newheight;
 
-    int orgwidth=img.width;
-    int orgheight=img.height;
+    int orgwidth=image.width;
+    int orgheight=image.height;
     
     Image newimg (newwidth,newheight);
     double ratiowid=double(orgwidth)/newwidth;
@@ -471,7 +473,7 @@ void Resizing()
             int orgI=i*ratiowid;
             int orgJ=j*ratioheig;
             for(int k=0;k<3;k++){
-                newimg(i,j,k)=img(orgI,orgJ,k);
+                newimg(i,j,k)=image(orgI,orgJ,k);
                 // newimg.setPixel(i,j,k,mario.getPixel(orgI,orgJ,k));
             }
         }
