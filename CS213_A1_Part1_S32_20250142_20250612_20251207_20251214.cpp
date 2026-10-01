@@ -16,6 +16,7 @@ void DarkenLighten();
 void AddingFrame();
 void Resizing();
 
+bool hasFilterBeenApplied = false;
 bool isImageLoaded = false;
 string filename;
 Image image;
@@ -80,6 +81,7 @@ void loadImage()
         image.loadNewImage(filename);
         originalImage=image;
         isImageLoaded = true;
+        hasFilterBeenApplied = false;
         cout << "\nImage loaded succeflly!\nDimension: " << image.width << "x" << image.height << "\n\n";
     }
     catch(...)
@@ -117,7 +119,30 @@ void FiltersMenu()
         cout << "\nPlease load an image first!\n\n";
         return;
     }
-    image = originalImage;
+    if (hasFilterBeenApplied)
+    {
+        int choice;
+        cout << "\nYou have already applied a filter to this image.\n"
+             << "Do you want to apply the new filter on:\n"
+             << "1. Original Image\n"
+             << "2. Currently Edited Image\n"
+             << "Enter choice (1 or 2): ";
+        cin >> choice;
+
+        if (choice == 1)
+        {
+            image = originalImage; 
+            cout << ">> Reset to Original Image.\n";
+        }
+        else if (choice == 2)
+        {
+            cout << ">> Continuing with current edited image.\n";
+        }
+        else
+        {
+            cout << "Invalid choice! Continuing with current image by default.\n";
+        }
+    }
     int FilterChoice;
     cout << "\n    ----Select a filter----    \n"
          << "1. Grayscale Filter \n"
@@ -164,7 +189,10 @@ void FiltersMenu()
         cout<<"\nInvalid filter choice!\n";
         return;
     }
+    hasFilterBeenApplied = true;
+    
 }
+
 
 void Grayscale()
 {
@@ -478,4 +506,5 @@ void Resizing()
             }
         }
     }
+ image = newimg;
 }
