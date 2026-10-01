@@ -381,17 +381,21 @@ void DarkenLighten()
 void AddingFrame()
 {
     
-    string type ;
+    string type ;cout<<"Enter the frame type\n";
     cin>>type;
+    string color;
+    cout<<"Enter the color\n";
+    cin>>color;
 
     int borderwidth =20;
     int borderheight =20;
-    
+    cout<<"Enter the (RGB)values of color\n";
+
     int rvalue;cin>>rvalue;
     int gvalue;cin>>gvalue;
     int bvalue;cin>>bvalue;
 
-    int r2value;int g2value;int b2value;
+    int r2value, g2value, b2value;
 
     bool typ=false;bool determin=false;
     if (type =="simple") typ=true;
@@ -400,6 +404,7 @@ void AddingFrame()
       
       char t;cin>>t;
       if (t=='y' || t=='Y'){
+        cout<<"Enter the (RGD)values of other color\n";
         determin=true;
         cin>>r2value;
         cin>>g2value;
@@ -460,8 +465,8 @@ void Resizing()
     cout<<"Enter the new height: "; 
     int newheight;cin>>newheight;
 
-    int orgwidth=img.width;
-    int orgheight=img.height;
+    int orgwidth=image.width;
+    int orgheight=image.height;
     
     Image newimg (newwidth,newheight);
     double ratiowid=double(orgwidth)/newwidth;
@@ -471,9 +476,11 @@ void Resizing()
             int orgI=i*ratiowid;
             int orgJ=j*ratioheig;
             for(int k=0;k<3;k++){
-                newimg(i,j,k)=img(orgI,orgJ,k);
-                // newimg.setPixel(i,j,k,mario.getPixel(orgI,orgJ,k));
+                newimg(i,j,k)=image(orgI,orgJ,k);
+                // newimage.setPixel(i,j,k,mario.getPixel(orgI,orgJ,k));
             }
         }
+
     }
+    image=newimg;
 }
