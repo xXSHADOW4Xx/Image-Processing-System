@@ -673,5 +673,14 @@ void blurimages(){
 }
 
 void infraredphoto(){
-     
+    for(int i=0;i<image.width;i++){
+        for(int j=0;j<image.height;j++){
+            int avg=0;
+            avg=(image.getPixel(i,j,0)+image.getPixel(i,j,1)+image.getPixel(i,j,2))/3;
+            image.setPixel(i,j,0,255);
+            image.setPixel(i,j,1,255-avg);
+            image.setPixel(i,j,2,255-avg);
+        }
+    }
+
 }
