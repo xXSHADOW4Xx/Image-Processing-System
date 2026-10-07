@@ -15,6 +15,8 @@ void Invert();
 void DarkenLighten();
 void AddingFrame();
 void Resizing();
+void Crop();
+void Purple();
 
 bool hasFilterBeenApplied = false;
 bool isImageLoaded = false;
@@ -165,8 +167,10 @@ void FiltersMenu()
          << "6. Rotate Filter\n"
          << "7. Brightness Filter\n"
          << "8. Resizing Filter\n"
-         << "9. Back to Main Menu\n"
-         << "Please select a filter between 1 and 9: ";
+         << "11. Croping Filter\n"
+         << "15. Purple Filter\n"
+         << "19. Back to Main Menu\n"
+         << "Please select a filter between 1 and 18: ";
     cin >> FilterChoice;
     switch (FilterChoice)
     {
@@ -194,7 +198,13 @@ void FiltersMenu()
     case 8:
         Resizing();
         break;
-    case 9:
+    case 11:
+        Crop(); 
+        break;
+    case 15:
+        Purple();
+        break;      
+    case 19:
         cout<<"\nReturning to Main Menu...\n\n";
         return;
     default :
@@ -207,6 +217,45 @@ void FiltersMenu()
     
 }
 
+void Crop()
+{
+    int x,y,W,H;
+    cout<<"please enter starting points x (width) and y (hight)\n";
+    cin>>x>>y;
+    cout<<"Enter target Width (W) and hight (H) to crop :\n";
+    cin>>W>>H;
+    if (x < 0 || y < 0 || W <=0 || H <= 0 || x >=image.width || (x+W)>image.width || y >= image.height || (y+H) > image.height )
+    {
+        cout<<"Error : Invalid dimensions ! The cropped region goes outside the image boundaries .\n\n";
+        return;
+    }
+    Image cropprdimage(W,H);
+    for (int i = 0; i < W; i++)
+    {
+        for (int j = 0; j < H; j++)
+        {
+            for (int k = 0; k < image.channels; k++)
+            {
+                cropprdimage(i,j,k)=image(i+x,j+y,k);
+            }   
+        }
+    }
+    image=cropprdimage;
+    cout<<"Image cropped successfully to "<<W<<"x"<<H<<"!\n\n";
+}
+
+void Purple()
+{
+    for (int i = 0; i < image.width; i++)
+    {
+        for (int j = 0; j < image.height; j++)
+        {
+            image(i, j, 0) = min(255, (int)(image(i, j, 0) * 1.2));
+            image(i, j, 1) = max(0, (int)(image(i, j, 1) * 0.5));
+            image(i, j, 2) = min(255, (int)(image(i, j, 2) * 1.4));
+        }
+    }
+}
 
 void Grayscale()
 {
