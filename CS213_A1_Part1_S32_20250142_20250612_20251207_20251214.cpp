@@ -15,8 +15,13 @@ void Invert();
 void DarkenLighten();
 void AddingFrame();
 void Resizing();
+
 void Crop();
 void Purple();
+
+void blurimages();
+void infraredphoto();
+
 
 bool hasFilterBeenApplied = false;
 bool isImageLoaded = false;
@@ -167,10 +172,14 @@ void FiltersMenu()
          << "6. Rotate Filter\n"
          << "7. Brightness Filter\n"
          << "8. Resizing Filter\n"
+
          << "11. Croping Filter\n"
          << "15. Purple Filter\n"
+        
+         <<"12. blurimages\n"
+         <<"16. infraredphoto\n"
          << "19. Back to Main Menu\n"
-         << "Please select a filter between 1 and 18: ";
+         << "Please select a filter between 1 and 16: ";
     cin >> FilterChoice;
     switch (FilterChoice)
     {
@@ -204,7 +213,14 @@ void FiltersMenu()
     case 15:
         Purple();
         break;      
-    case 19:
+    case 12:
+        blurimages();
+        break;
+    case 16:
+        infraredphoto();
+        break;
+    case 17:
+
         cout<<"\nReturning to Main Menu...\n\n";
         return;
     default :
@@ -577,4 +593,85 @@ void Resizing()
     }
 
     image=newimg;
+}
+
+void blurimages(){
+    
+    // Image newimg(image.width,image.height);
+    // Image newimage(image.width,image.height);
+    // int radius;cout<<"Enter radius: \n";
+    // cin>>radius;
+    
+    // for(int i=0;i<image.width;i++){
+    //     for (int j=0;j<image.height;j++){
+    //         int nwidth=0,sumr=0,sumg=0,sumb=0,count=0;
+    //         for(int ki=-radius;ki<=radius;ki++){
+              
+    //             nwidth=i+ki;
+    //             if (nwidth>=0 && nwidth<image.width) {
+    //                 sumr+=image.getPixel(nwidth,j,0);
+    //                 sumg+=image.getPixel(nwidth,j,1);
+    //                 sumb+=image.getPixel(nwidth,j,2);
+    //                 count++;
+    //             }
+    //         }
+    //         newimg.setPixel(i,j,0,sumr/count);
+    //         newimg.setPixel(i,j,1,sumg/count);
+    //         newimg.setPixel(i,j,2,sumb/count);
+                
+    //     }
+    // }
+    // for(int i=0;i<image.width;i++){
+    //     for (int j=0;j<image.height;j++){
+    //         int nheight=0,sumr=0,sumg=0,sumb=0,count=0;
+            
+    //         for(int kj=-radius;kj<=radius;kj++){
+    //             nheight=j+kj;
+    //             if(nheight>=0 && nheight<image.height){
+    //                 sumr+=newimg.getPixel(i,nheight,0);
+    //                 sumg+=newimg.getPixel(i,nheight,1);
+    //                 sumb+=newimg.getPixel(i,nheight,2);
+    //                 count++;
+    //             }
+    //         }
+                
+    //         newimage.setPixel(i,j,0,sumr/count);
+    //         newimage.setPixel(i,j,1,sumg/count);
+    //         newimage.setPixel(i,j,2,sumb/count);
+                
+    //     }
+    // }
+    // image=newimage;
+
+    Image newimg(image.width,image.height);
+    int radius;cout<<"Enter radius: \n";
+    cin>>radius;
+    
+    for(int i=0;i<image.width;i++){
+        for (int j=0;j<image.height;j++){
+            int nwidth=0,nheight=0,sumr=0,sumg=0,sumb=0,count=0;
+            for(int ki=-radius;ki<=radius;ki++){
+                for(int kj=-radius;kj<=radius;kj++){
+
+                    nwidth=i+ki;
+                    nheight=j+kj;
+                    if ((nwidth>=0 && nwidth<image.width) && (nheight>=0 && nheight<image.height)){
+                        sumr+=image.getPixel(nwidth,nheight,0);
+                        sumg+=image.getPixel(nwidth,nheight,1);
+                        sumb+=image.getPixel(nwidth,nheight,2);
+                        count++;
+                    }
+
+                }
+            }
+            newimg.setPixel(i,j,0,sumr/count);
+            newimg.setPixel(i,j,1,sumg/count);
+            newimg.setPixel(i,j,2,sumb/count);
+        }
+    }
+    image=newimg;
+}
+
+void infraredphoto(){
+     
 }
