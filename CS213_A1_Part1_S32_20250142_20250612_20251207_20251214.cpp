@@ -15,13 +15,16 @@ void Invert();
 void DarkenLighten();
 void AddingFrame();
 void Resizing();
-
+void Merge();
+void sunlight();
+void DetectEdges();
+void oldDenDen();
 void Crop();
 void Purple();
-
 void blurimages();
 void infraredphoto();
-
+void Skewing();
+void Oilpainting();
 
 bool hasFilterBeenApplied = false;
 bool isImageLoaded = false;
@@ -162,6 +165,7 @@ void FiltersMenu()
             cout << "Invalid choice! Continuing with current image by default.\n";
         }
     }
+
     int FilterChoice;
     cout << "\n    ----Select a filter----    \n"
          << "1. Grayscale Filter \n"
@@ -172,15 +176,20 @@ void FiltersMenu()
          << "6. Rotate Filter\n"
          << "7. Brightness Filter\n"
          << "8. Resizing Filter\n"
-
+         << "9. Merge Filter\n"
+         << "10. Detect Edges Filter\n"
          << "11. Croping Filter\n"
+         << "12. Blur Filter\n"
+         << "13. Adding Sunlight Filter\n"
+         << "14. Old Den Den Mushi Filter\n"
          << "15. Purple Filter\n"
-        
-         <<"12. blurimages\n"
-         <<"16. infraredphoto\n"
+         << "16. Infrared Filter\n"
+         << "17. Skewing Filter\n"
+         << "18. Oil Painting Filter\n"
          << "19. Back to Main Menu\n"
-         << "Please select a filter between 1 and 16: ";
+         << "Please select a filter between 1 and 19: ";
     cin >> FilterChoice;
+
     switch (FilterChoice)
     {
     case 1:
@@ -207,23 +216,40 @@ void FiltersMenu()
     case 8:
         Resizing();
         break;
+    case 9:
+        Merge();
+        break;
+    case 10:
+        DetectEdges();
+        break;
     case 11:
         Crop(); 
+        break;
+    case 12:
+        blurimages();
+        break;
+    case 13:
+        sunlight();
+        break;
+    case 14:
+        oldDenDen();
         break;
     case 15:
         Purple();
         break;      
-    case 12:
-        blurimages();
-        break;
     case 16:
         infraredphoto();
         break;
     case 17:
-
+        Skewing();
+        break;
+    case 18:
+        Oilpainting();
+        break;
+    case 19:
         cout<<"\nReturning to Main Menu...\n\n";
         return;
-    default :
+    default:
         cout<<"\nInvalid filter choice!\n";
         return;
     }
@@ -233,53 +259,13 @@ void FiltersMenu()
     
 }
 
-void Crop()
-{
-    int x,y,W,H;
-    cout<<"please enter starting points x (width) and y (hight)\n";
-    cin>>x>>y;
-    cout<<"Enter target Width (W) and hight (H) to crop :\n";
-    cin>>W>>H;
-    if (x < 0 || y < 0 || W <=0 || H <= 0 || x >=image.width || (x+W)>image.width || y >= image.height || (y+H) > image.height )
-    {
-        cout<<"Error : Invalid dimensions ! The cropped region goes outside the image boundaries .\n\n";
-        return;
-    }
-    Image cropprdimage(W,H);
-    for (int i = 0; i < W; i++)
-    {
-        for (int j = 0; j < H; j++)
-        {
-            for (int k = 0; k < image.channels; k++)
-            {
-                cropprdimage(i,j,k)=image(i+x,j+y,k);
-            }   
-        }
-    }
-    image=cropprdimage;
-    cout<<"Image cropped successfully to "<<W<<"x"<<H<<"!\n\n";
-}
-
-void Purple()
-{
-    for (int i = 0; i < image.width; i++)
-    {
-        for (int j = 0; j < image.height; j++)
-        {
-            image(i, j, 0) = min(255, (int)(image(i, j, 0) * 1.2));
-            image(i, j, 1) = max(0, (int)(image(i, j, 1) * 0.5));
-            image(i, j, 2) = min(255, (int)(image(i, j, 2) * 1.4));
-        }
-    }
-}
-
 void Grayscale()
 {
     for (int w = 0; w < image.width ;++w)
     {
         for (int h = 0; h < image.height ;++h)
         {
-            int avg = 0;
+            unsigned char avg = 0;
             for (int p = 0; p < 3 ;++p)
             {
                 avg += image(w,h,p);
@@ -308,7 +294,7 @@ void FlipImage()
                 {
                     for(int p = 0; p < 3 ;++p)
                     {
-                        int holder;
+                        unsigned char holder;
                         holder = image(w,h,p);
                         image(w,h,p) = image(w,image.height-h-1,p);
                         image(w,image.height-h-1,p) = holder;
@@ -326,7 +312,7 @@ void FlipImage()
                 {
                     for(int p = 0; p < 3 ;++p)
                     {
-                        int holder;
+                        unsigned char holder;
                         holder = image(w,h,p);
                         image(w,h,p) = image(image.width-w-1,h,p);
                         image(image.width-w-1,h,p) = holder;
@@ -595,6 +581,66 @@ void Resizing()
     image=newimg;
 }
 
+void Merge()
+{
+    cout << "Merge\n";
+}
+
+void sunlight()
+{
+    cout << "sunlight\n";
+}
+
+void DetectEdges()
+{
+    cout << "DetectEdgesn\n";
+}
+
+void oldDenDen()
+{
+    cout << "oldDenDen\n";
+}
+
+void Crop()
+{
+    int x,y,W,H;
+    cout<<"please enter starting points x (width) and y (hight)\n";
+    cin>>x>>y;
+    cout<<"Enter target Width (W) and hight (H) to crop :\n";
+    cin>>W>>H;
+    if (x < 0 || y < 0 || W <=0 || H <= 0 || x >=image.width || (x+W)>image.width || y >= image.height || (y+H) > image.height )
+    {
+        cout<<"Error : Invalid dimensions ! The cropped region goes outside the image boundaries .\n\n";
+        return;
+    }
+    Image cropprdimage(W,H);
+    for (int i = 0; i < W; i++)
+    {
+        for (int j = 0; j < H; j++)
+        {
+            for (int k = 0; k < image.channels; k++)
+            {
+                cropprdimage(i,j,k)=image(i+x,j+y,k);
+            }   
+        }
+    }
+    image=cropprdimage;
+    cout<<"Image cropped successfully to "<<W<<"x"<<H<<"!\n\n";
+}
+
+void Purple()
+{
+    for (int i = 0; i < image.width; i++)
+    {
+        for (int j = 0; j < image.height; j++)
+        {
+            image(i, j, 0) = min(255, (int)(image(i, j, 0) * 1.2));
+            image(i, j, 1) = max(0, (int)(image(i, j, 1) * 0.5));
+            image(i, j, 2) = min(255, (int)(image(i, j, 2) * 1.4));
+        }
+    }
+}
+
 void blurimages(){
     
     // Image newimg(image.width,image.height);
@@ -683,4 +729,14 @@ void infraredphoto(){
         }
     }
 
+}
+
+void Skewing()
+{
+    cout << "Skewing\n";
+}
+
+void Oilpainting()
+{
+    cout << "Oilpainting\n";
 }
