@@ -265,7 +265,7 @@ void Grayscale()
     {
         for (int h = 0; h < image.height ;++h)
         {
-            unsigned char avg = 0;
+            unsigned int avg = 0;
             for (int p = 0; p < 3 ;++p)
             {
                 avg += image(w,h,p);
@@ -588,7 +588,24 @@ void Merge()
 
 void sunlight()
 {
-    cout << "sunlight\n";
+    for (int w = 0; w < image.width ;++w)
+        {
+            for (int h = 0; h < image.height ;++h)
+            {
+                int newred = 2.4*image(w,h,0);
+                int newgreen = 1.9*image(w,h,1);
+                image(w,h,2) = 0.7*image(w,h,2);
+
+                if (newred > 255)
+                {
+                    newred = 255;
+                }
+                else if (newgreen > 255)
+                {
+                    newgreen = 255;
+                }
+            }
+        }
 }
 
 void DetectEdges()
