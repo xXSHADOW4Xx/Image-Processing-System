@@ -615,7 +615,21 @@ void DetectEdges()
 
 void oldDenDen()
 {
-    cout << "oldDenDen\n";
+    for (int i =0; i < image.width; ++i) {
+        for (int j = 0; j < image.height; ++j) {
+            int ave = 0;
+            for (int c = 0; c < 3; ++c) {
+                ave += image(i, j, c);
+            }
+            ave /= 3;
+            float br = ave / 255.0;
+            for (int c =0; c <3; ++c){
+                if (j % 6 < 3){
+                    image(i, j, c) = image(i, j, c)*br;
+                }
+            }
+        }
+    }
 }
 
 void Crop()
