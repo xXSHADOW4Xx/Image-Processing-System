@@ -584,7 +584,57 @@ void Resizing()
 
 void Merge()
 {
-    cout << "Merge\n";
+    Image image2;
+    cout << "Enter image name to merge with (including extension .jpg, .bmp, .png, .tga): ";
+    cin >> filename;
+    try
+    {
+        image2.loadNewImage(filename);
+        cout << "\nImage loaded succeflly!\nDimension: " << image2.width << "x" << image2.height << "\n\n";
+    }
+    catch(...)
+    {
+        cout << "\nFalid to load image. Check if the file exits.\n";
+        FiltersMenu();
+    }
+
+    if (image.width != image2.width || image.height != image2.height)
+    {
+        int newwidth = image.width, newheight = image.height, orgwidth=image2.width, orgheight=image2.height;
+        Image newimg (newwidth,newheight);
+        double ratiowid = double(orgwidth) / newwidth;
+        double ratioheig = double(orgheight) / newheight;
+
+        for(int i = 0; i < newwidth ;++i)
+        {
+            for(int j = 0; j < newheight ;++j)
+            {
+                int orgI = i * ratiowid;
+                int orgJ = j * ratioheig;
+
+                for(int k = 0; k < 3 ;++k)
+                {
+                    newimg(i,j,k)=image2(orgI,orgJ,k);
+                }
+            }
+        }
+
+        image2=newimg;
+    }
+    
+    for (int w = 0; w < image.width ;++w)
+    {
+        for (int h = 0; h < image.height ;++h)
+        {
+            unsigned int avg = 0;
+            for (int p = 0; p < 3 ;++p)
+            {
+                avg = image(w,h,p) + image2(w,h,p);
+                avg /= 2;
+                image.setPixel(w,h,p,avg);
+            }
+        }
+    }
 }
 
 void sunlight()
@@ -593,18 +643,9 @@ void sunlight()
         {
             for (int h = 0; h < image.height ;++h)
             {
-                int newred = 2.4*image(w,h,0);
-                int newgreen = 1.9*image(w,h,1);
+                image(w,h,0) = min(255, (int)(1.3*image(w,h,0)));
+                image(w,h,1) = min(255, (int)(1.2*image(w,h,1)));
                 image(w,h,2) = 0.7*image(w,h,2);
-
-                if (newred > 255)
-                {
-                    newred = 255;
-                }
-                else if (newgreen > 255)
-                {
-                    newgreen = 255;
-                }
             }
         }
 }
