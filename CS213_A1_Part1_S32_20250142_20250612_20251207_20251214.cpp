@@ -1,6 +1,7 @@
 #include "Image_Class.h"
 #include <iostream>
 #include <string>
+#include <vector>
 // NetRunners
 using namespace std;
 
@@ -610,7 +611,91 @@ void sunlight()
 
 void DetectEdges()
 {
-    cout << "DetectEdgesn\n";
+    Image image2 (image.width, image.height);
+    vector<vector<int>> gry(image.width, vector<int>(image.height));
+    vector<vector<int>> state(image.width, vector<int>(image.height));
+    vector<vector<int>> str(image.width, vector<int>(image.height));
+    vector<vector<int>> thi(image.width, vector<int>(image.height));
+    vector<vector<int>> blur(image.width, vector<int>(image.height));
+    int high = 50;
+    int low =20;
+     for (int i = 0; i < image.width; ++i) {
+        for (int j = 0; j < image.height; ++j) {
+            int ave = 0;
+
+            for (int c = 0; c < 3; ++c) {
+                ave += image(i, j, c);
+            }
+
+            gry[i][j] = ave / 3;   
+        }
+    }
+        
+       for (int i = 1; i < image.width-1; ++i) {
+                for (int j = 1; j < image.height-1; ++j) {
+                  int sum = gry[i-1][j+1] + gry[i][j+1] + gry[i+1][j+1] +gry[i-1][j-1] + gry[i][j-1] + gry[i+1][j-1]  
+                            + gry[i-1][j] + gry[i][j] + gry[i+1][j];
+                    blur[i][j] = sum / 9;
+                }
+            }
+        for (int i = 1; i < image.width-1; ++i) {
+                for (int j = 1; j < image.height-1; ++j) {
+                    int x = blur[i+1][j-1] + 2*blur[i+1][j] + blur[i+1][j+1] - (blur[i-1][j-1] + 2*blur[i-1][j] + blur[i-1][j+1]);
+                    int y = blur[i-1][j+1] + 2*blur[i][j+1] + blur[i+1][j+1] - (blur[i-1][j-1] + 2*blur[i][j-1] + blur[i+1][j-1]);
+                    str[i][j] = abs(x) + abs(y);     
+                }
+            }
+
+            for (int i = 1; i < image.width-1; ++i) {
+                for (int j = 1; j < image.height-1; ++j) {
+                    int dx = abs(str[i+1][j] - str[i-1][j]);
+                    int dy = abs(str[i][j+1] - str[i][j-1]);
+
+                    bool Max;
+                    if (dx>dy){
+                        Max = (str[i][j] >= str[i+1][j] && str[i][j] >= str[i-1][j]);
+                    }
+                    else{
+                        Max = (str[i][j] >= str[i][j+1] && str[i][j] >= str[i][j-1]);
+                    }
+                    if (Max && str[i][j] >= high) state[i][j] = 2;
+                    else if (Max && str[i][j] >= low) state[i][j] = 1;
+                    else state[i][j] = 0;
+                }
+            }
+            for(int p = 0; p < 10;++p){
+                for (int i =1; i< image.width-1; ++i){
+                    for (int j = 1; j < image.height-1; ++j){
+                        if (state[i][j] == 1){
+                            for (int k = -1; k <= 1; ++k){
+                                for (int l = -1; l <= 1; ++l){
+                                    if (state[i+k][j+l] == 2) state[i][j] = 2;
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+
+            for (int i =1; i< image.width-1; ++i){
+                for (int j = 1; j < image.height-1; ++j){
+                    if (state[i][j] == 2){
+                        for (int k = 0; k <= 1; ++k){ 
+                            for (int l = 0; l <= 1; ++l){
+                                    thi[i+k][j+l] = 2;   
+                            }
+                        }             
+                    }
+                }
+            }
+            for(int i = 3; i < image.width-3; ++i){
+                for (int j = 3; j < image.height-3; ++j){
+                    for (int c =0; c <3; ++c){
+                        image2(i, j, c) = (thi[i][j] == 2) ? 0 : 255;
+                    }
+                }
+            }
+    image = image2;
 }
 
 void oldDenDen()
