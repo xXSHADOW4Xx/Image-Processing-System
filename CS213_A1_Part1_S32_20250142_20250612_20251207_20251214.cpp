@@ -1,7 +1,10 @@
+
+#define _USE_MATH_DEFINES 
 #include "Image_Class.h"
 #include <iostream>
 #include <string>
 #include <vector>
+#include <cmath>
 // NetRunners
 using namespace std;
 
@@ -890,10 +893,95 @@ void infraredphoto(){
 
 void Skewing()
 {
-    cout << "Skewing\n";
+    double angledegrees;
+    cout << "Enter the skew angle in degrees (-89 to 89): ";
+    cin>>angledegrees;
+    int W=image.width;
+    int H=image.height;
+    double rad=angledegrees*(M_PI/180.0);
+    int maxshift=static_cast<int>(H-1*(tan(rad)));
+    int NewWidth=W+abs(maxshift);
+    int NewHeight=H;
+    Image NewImage=Image(NewWidth,NewHeight);
+    for (int y= 0; y < NewWidth; y++)
+    {
+        for (int x = 0; x < NewHeight; x++)
+        {
+            NewImage(y, x, 0) = 255;
+            NewImage(y, x, 1) = 255;
+            NewImage(y, x, 2) = 255;
+        }
+    }
+    for (int y = 0; y < H; y++)
+    {
+        int offset=static_cast<int>((H-1-y)*tan(rad));
+        for (int x = 0; x < W; x++)
+        {
+            int NewX=x+offset;
+            if (NewX>=0&&NewX<NewWidth)
+            {
+                NewImage(NewX, y, 0) = image(x, y, 0);
+                NewImage(NewX, y, 1) = image(x, y, 1);
+                NewImage(NewX, y, 2) = image(x, y, 2);
+            }
+        }
+    }
+   image=NewImage; 
 }
 
 void Oilpainting()
 {
-    cout << "Oilpainting\n";
+    int radius=3;
+    int NumLevels=20;
+    int W=image.width;
+    int H=image.height;
+    Image ResultImage=Image(W,H);
+    for (int y = 0; y < H; y++)
+    {
+        for (int x = 0; x < W; x++)
+        {
+            int CountBucket[100]={0};
+            int SumR[100]={0};
+            int SumG[100]={0};
+            int SumB[100]={0};
+            for (int ny = max(0,y-radius); ny <= min(H-1,y+radius); ny++)
+            {
+                for (int nx = max(0,x-radius); nx <= min(W-1,x+radius); nx++)
+                {
+                    int r=image(nx,ny,0);
+                    int g=image(nx,ny,1);
+                    int b=image(nx,ny,2);
+                    int intesity=(r+g+b)/3;
+                    int bucket=(intesity*NumLevels)/256;
+                    if (bucket>=NumLevels)
+                    {
+                        bucket=NumLevels-1;
+                    }
+                    CountBucket[bucket]++;
+                    SumR[bucket]+=r;
+                    SumG[bucket]+=g;
+                    SumB[bucket]+=b;
+                }
+                
+            }
+        int maxcount=0;
+        int maxbucket=0;
+        for (int i = 0; i < NumLevels; i++)
+        {
+            if (CountBucket[i]>maxcount)
+            {
+                maxcount=CountBucket[i];
+                maxbucket=i;
+            } 
+        }
+        ResultImage(x,y,0)=SumR[maxbucket]/maxcount;
+        ResultImage(x,y,1)=SumG[maxbucket]/maxcount;
+        ResultImage(x,y,2)=SumB[maxbucket]/maxcount;
+
+
+        }
+        
+    }
+   image=ResultImage; 
+
 }
