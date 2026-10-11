@@ -801,7 +801,8 @@ void Purple()
     }
 }
 
-void blurimages(){
+void blurimages()
+{
     
     // Image newimg(image.width,image.height);
     // Image newimage(image.width,image.height);
@@ -878,7 +879,8 @@ void blurimages(){
     image=newimg;
 }
 
-void infraredphoto(){
+void infraredphoto()
+{
     for(int i=0;i<image.width;i++){
         for(int j=0;j<image.height;j++){
             int avg=0;
@@ -899,26 +901,27 @@ void Skewing()
     int W=image.width;
     int H=image.height;
     double rad=angledegrees*(M_PI/180.0);
-    int maxshift=static_cast<int>(H-1*(tan(rad)));
-    int NewWidth=W+abs(maxshift);
+    int maxshift=static_cast<int>(ceil((H-1)*(tan(rad))));
+    int NewWidth=W+static_cast<int>(ceil(abs(maxshift)));
     int NewHeight=H;
     Image NewImage=Image(NewWidth,NewHeight);
-    for (int y= 0; y < NewWidth; y++)
+    for (int y= 0; y < NewHeight; y++)
     {
-        for (int x = 0; x < NewHeight; x++)
+        for (int x = 0; x < NewWidth; x++)
         {
-            NewImage(y, x, 0) = 255;
-            NewImage(y, x, 1) = 255;
-            NewImage(y, x, 2) = 255;
+            NewImage(x, y, 0) = 255;
+            NewImage(x, y, 1) = 255;
+            NewImage(x, y, 2) = 255;
         }
     }
+    int shiftbase=static_cast<int>(ceil(max(0,-maxshift)));
     for (int y = 0; y < H; y++)
     {
         int offset=static_cast<int>((H-1-y)*tan(rad));
         for (int x = 0; x < W; x++)
         {
-            int NewX=x+offset;
-            if (NewX>=0&&NewX<NewWidth)
+            int NewX=x+offset+shiftbase;
+            if (NewX >=0 && NewX < NewWidth)
             {
                 NewImage(NewX, y, 0) = image(x, y, 0);
                 NewImage(NewX, y, 1) = image(x, y, 1);
@@ -977,11 +980,7 @@ void Oilpainting()
         ResultImage(x,y,0)=SumR[maxbucket]/maxcount;
         ResultImage(x,y,1)=SumG[maxbucket]/maxcount;
         ResultImage(x,y,2)=SumB[maxbucket]/maxcount;
-
-
         }
-        
     }
    image=ResultImage; 
-
 }
