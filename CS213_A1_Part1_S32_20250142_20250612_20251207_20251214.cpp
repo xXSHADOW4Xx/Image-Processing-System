@@ -1,4 +1,3 @@
-
 #define _USE_MATH_DEFINES 
 #include "Image_Class.h"
 #include <iostream>
@@ -257,7 +256,7 @@ void FiltersMenu()
         cout<<"\nInvalid filter choice!\n";
         return;
     }
-    cout << "\nFilter applied successfully\n\n";
+    
     hasFilterBeenApplied = true;
     isImageSaved = false;
     
@@ -281,6 +280,7 @@ void Grayscale()
             }
         }
     }
+    cout<<"filter hasbeen applied successfully\n\n";
 }
 
 void FlipImage()
@@ -305,7 +305,7 @@ void FlipImage()
                     }
                 }
             }
-
+        cout<<"filter hasbeen applied successfully\n\n";
         return;
         }
         else if (c == 'H' || c == 'h')
@@ -323,12 +323,12 @@ void FlipImage()
                     }
                 }
             }
-
+        cout<<"filter hasbeen applied successfully\n\n";
         return;
         }
         else
         {
-            cout << "Invalid choice\n";
+        cout << "Invalid choice\n";
         }
     }
 }
@@ -361,6 +361,7 @@ void BlackWhite()
             }
         }
     }
+     cout<<"filter hasbeen applied successfully\n\n";
 }
 
 void Rotate()
@@ -385,6 +386,7 @@ void Rotate()
             }
         }
         image = image2;
+        cout<<"filter hasbeen applied successfully\n\n";
         return;
    
     }
@@ -400,6 +402,7 @@ void Rotate()
             }
         }
         image = image2;
+        cout<<"filter hasbeen applied successfully\n\n";
         return;
     }
      else if (degree == 270) {
@@ -414,6 +417,7 @@ void Rotate()
             }
         }
         image = image2;
+        cout<<"filter hasbeen applied successfully\n\n";
         return;
     }
     else {
@@ -434,6 +438,7 @@ void Invert()
             }
         }
     }
+    cout<<"filter hasbeen applied successfully\n\n";
 }
 
 void DarkenLighten()
@@ -469,47 +474,58 @@ void DarkenLighten()
     if (choice == 1)
     {
         cout << "\nImage lightened by 50%!\n";
+        cout<<"filter hasbeen applied successfully\n\n";
     }
     else
     {
         cout << "\nImage darkened by 50%!\n";
+        cout<<"filter hasbeen applied successfully\n\n";
     }
 }
 
 void AddingFrame()
 {
     
-    string type ;cout<<"Enter the frame type\n";
-    cin>>type;
-    string color;
-    cout<<"Enter the color\n";
-    cin>>color;
+string type ;cout<<"Enter the frame type\n";
+cin>>type;
+string color;
+cout<<"Enter the color\n";
+cin>>color;
 
-    int borderwidth =20;
-    int borderheight =20;
-    cout<<"Enter the (RGB)values of color\n";
+int borderwidth =20;
+int borderheight =20;
+cout<<"Enter the (RGB)values of color\n";
 
-    int rvalue;cin>>rvalue;
-    int gvalue;cin>>gvalue;
-    int bvalue;cin>>bvalue;
+int rvalue =0;cin>>rvalue;
+int gvalue=0;cin>>gvalue;
+int bvalue=0;cin>>bvalue;
+if (255<rvalue ||rvalue<0 ||255<gvalue ||gvalue<0 || 255<bvalue ||bvalue<0){
 
-    int r2value, g2value, b2value;
+    cout<<"invalid input\n";
+    return;
+}
+int r2value=0, g2value=0, b2value=0;
 
-    bool typ=false;bool determin=false;
-    if (type =="simple") typ=true;
-    else{
-      cout<<"Do You Want to determine the other color\n";
+bool typ=false;bool determin=false;
+if (type =="simple") typ=true;
+else{
+    cout<<"Do You Want to determine the other color\n";
       
-      char t;cin>>t;
-      if (t=='y' || t=='Y'){
+    char t;cin>>t;
+    if (t=='y' || t=='Y'){
         cout<<"Enter the (RGD)values of other color\n";
         determin=true;
         cin>>r2value;
         cin>>g2value;
         cin>>b2value;
-      }
     }
-              
+}
+    if (255<r2value ||r2value<0 ||255<g2value ||g2value<0 || 255<b2value ||b2value<0){
+
+        cout<<"invalid input\n";
+        return;
+    }
+     
   
     for (int i=0;i<image.width;i++){
         for (int j=0;j<image.height;j++){
@@ -551,6 +567,7 @@ void AddingFrame()
         }
             
     }
+    cout<<"filter hasbeen applied successfully\n\n";
 }
 
 void Resizing()
@@ -583,6 +600,7 @@ void Resizing()
     }
 
     image=newimg;
+    cout<<"filter hasbeen applied successfully\n\n";
 }
 
 void Merge()
@@ -638,6 +656,7 @@ void Merge()
             }
         }
     }
+    cout<<"filter hasbeen applied successfully\n\n";
 }
 
 void sunlight()
@@ -651,6 +670,7 @@ void sunlight()
                 image(w,h,2) = 0.7*image(w,h,2);
             }
         }
+        cout<<"filter hasbeen applied successfully\n\n";
 }
 
 void DetectEdges()
@@ -740,6 +760,7 @@ void DetectEdges()
                 }
             }
     image = image2;
+    cout<<"filter hasbeen applied successfuly\n\n";
 }
 
 void oldDenDen()
@@ -759,6 +780,7 @@ void oldDenDen()
             }
         }
     }
+    cout<<"filter hasbeen applied successfully\n\n";
 }
 
 void Crop()
@@ -773,19 +795,19 @@ void Crop()
         cout<<"Error : Invalid dimensions ! The cropped region goes outside the image boundaries .\n\n";
         return;
     }
-    Image cropprdimage(W,H);
+    Image croppedimage(W,H);
     for (int i = 0; i < W; i++)
     {
         for (int j = 0; j < H; j++)
         {
             for (int k = 0; k < image.channels; k++)
             {
-                cropprdimage(i,j,k)=image(i+x,j+y,k);
+                croppedimage(i,j,k)=image(i+x,j+y,k);
             }   
         }
     }
-    image=cropprdimage;
-    cout<<"Image cropped successfully to "<<W<<"x"<<H<<"!\n\n";
+    image=croppedimage;
+    cout<<"filter hasbeen applied successfully\n\n";
 }
 
 void Purple()
@@ -799,6 +821,7 @@ void Purple()
             image(i, j, 2) = min(255, (int)(image(i, j, 2) * 1.4));
         }
     }
+    cout<<"filter hasbeen applied successfully\n\n";
 }
 
 void blurimages(){
@@ -807,6 +830,12 @@ void blurimages(){
     // Image newimage(image.width,image.height);
     // int radius;cout<<"Enter radius: \n";
     // cin>>radius;
+
+    //  if (radius<0 || radius >24){
+    //     cout<<"invalid input\n";
+    //     return ;
+
+    // }
     
     // for(int i=0;i<image.width;i++){
     //     for (int j=0;j<image.height;j++){
@@ -848,10 +877,16 @@ void blurimages(){
     //     }
     // }
     // image=newimage;
+    // cout<<"filter hasbeen applied successfully\n\n";
 
     Image newimg(image.width,image.height);
     int radius;cout<<"Enter radius: \n";
     cin>>radius;
+    if (radius<0 || radius >24){
+        cout<<"invalid input\n";
+        return ;
+
+    }
     
     for(int i=0;i<image.width;i++){
         for (int j=0;j<image.height;j++){
@@ -876,6 +911,7 @@ void blurimages(){
         }
     }
     image=newimg;
+    cout<<"filter hasbeen applied successfully\n\n";
 }
 
 void infraredphoto(){
@@ -888,6 +924,7 @@ void infraredphoto(){
             image.setPixel(i,j,2,255-avg);
         }
     }
+    cout<<"filter hasbeen applied successfully\n\n";
 
 }
 
@@ -927,6 +964,7 @@ void Skewing()
         }
     }
    image=NewImage; 
+   cout<<"filter hasbeen applied successfully\n\n";
 }
 
 void Oilpainting()
@@ -977,11 +1015,8 @@ void Oilpainting()
         ResultImage(x,y,0)=SumR[maxbucket]/maxcount;
         ResultImage(x,y,1)=SumG[maxbucket]/maxcount;
         ResultImage(x,y,2)=SumB[maxbucket]/maxcount;
-
-
         }
-        
     }
-   image=ResultImage; 
-
+    image=ResultImage;
+    cout<<"filter hasbeen applied successfully\n\n";
 }
