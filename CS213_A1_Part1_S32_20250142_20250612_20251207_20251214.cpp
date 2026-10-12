@@ -1020,3 +1020,4 @@ void Oilpainting()
     image=ResultImage;
     cout<<"filter hasbeen applied successfully\n\n";
 }
+
