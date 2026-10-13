@@ -208,7 +208,7 @@ void Widget::on_Exit_clicked()
 {
     if (!isImageSaved && isImageLoaded)
     {
-        QMessageBox::StandardButton reply = QMessageBox::question(this, "Save Changes", "There is unsaved changes do you want to save it before exit?",
+        QMessageBox::StandardButton reply = QMessageBox::question(this, "Save Changes", "There is Unsaved Changes do you want to save it before exit?",
                                                                   QMessageBox::Yes | QMessageBox::No);
         if (reply == QMessageBox::Yes)
         {
@@ -645,7 +645,7 @@ void Widget::on_Apply_clicked()
     {
         int var = ui->Input_2->text().toInt();
 
-        if (var <= 26 && var >= 0)
+        if (var <= 24 && var >= 0)
         {
             applyBlur(image, var);
 
@@ -657,7 +657,7 @@ void Widget::on_Apply_clicked()
         }
         else
         {
-            QMessageBox::warning(this, "Error", "please choose between 0 and 26");
+            QMessageBox::warning(this, "Error", "please choose between 0 and 24");
         }
 
     }
@@ -693,6 +693,7 @@ void Widget::on_Undo_clicked()
 {
     if (currentFilter == "Upload")
     {
+        isImageLoaded = false;
         ui->stackedWidget->setCurrentIndex(1);
     }
     else

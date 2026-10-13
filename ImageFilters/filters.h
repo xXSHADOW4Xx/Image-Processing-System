@@ -3,8 +3,6 @@
 #pragma once
 #define _USE_MATH_DEFINES
 #include "Image_Class.h"
-#include <iostream>
-#include <string>
 #include <vector>
 #include <cmath>
 
@@ -76,10 +74,6 @@ inline void applyInvert (Image &image)
     }
 }
 
-inline void applyFrame (Image &image)
-{
-
-}
 inline void applyFlip (Image &image, bool ans)
 {
 
@@ -365,30 +359,50 @@ inline void applyCroping (Image &image,int x, int y, int W, int H)
 inline void applyBlur (Image &image, int radius)
 {
     Image newimg(image.width,image.height);
+    Image newimage(image.width,image.height);
 
     for(int i=0;i<image.width;i++){
         for (int j=0;j<image.height;j++){
-            int nwidth=0,nheight=0,sumr=0,sumg=0,sumb=0,count=0;
+            int nwidth=0,sumr=0,sumg=0,sumb=0,count=0;
             for(int ki=-radius;ki<=radius;ki++){
-                for(int kj=-radius;kj<=radius;kj++){
 
-                    nwidth=i+ki;
-                    nheight=j+kj;
-                    if ((nwidth>=0 && nwidth<image.width) && (nheight>=0 && nheight<image.height)){
-                        sumr+=image.getPixel(nwidth,nheight,0);
-                        sumg+=image.getPixel(nwidth,nheight,1);
-                        sumb+=image.getPixel(nwidth,nheight,2);
-                        count++;
-                    }
-
+                nwidth=i+ki;
+                if (nwidth>=0 && nwidth<image.width) {
+                    sumr+=image.getPixel(nwidth,j,0);
+                    sumg+=image.getPixel(nwidth,j,1);
+                    sumb+=image.getPixel(nwidth,j,2);
+                    count++;
                 }
             }
             newimg.setPixel(i,j,0,sumr/count);
             newimg.setPixel(i,j,1,sumg/count);
             newimg.setPixel(i,j,2,sumb/count);
+
         }
     }
-    image=newimg;
+
+    for(int i=0;i<image.width;i++){
+        for (int j=0;j<image.height;j++){
+            int nheight=0,sumr=0,sumg=0,sumb=0,count=0;
+
+            for(int kj=-radius;kj<=radius;kj++){
+                nheight=j+kj;
+                if(nheight>=0 && nheight<image.height){
+                    sumr+=newimg.getPixel(i,nheight,0);
+                    sumg+=newimg.getPixel(i,nheight,1);
+                    sumb+=newimg.getPixel(i,nheight,2);
+                    count++;
+                }
+            }
+
+            newimage.setPixel(i,j,0,sumr/count);
+            newimage.setPixel(i,j,1,sumg/count);
+            newimage.setPixel(i,j,2,sumb/count);
+
+        }
+    }
+
+    image=newimage;
 }
 inline void applySunlight (Image &image)
 {
